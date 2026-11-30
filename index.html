@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS ROBOTICS | Control Center</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="brand">NEXUS<span>.</span></div>
+    <p class="side-label">MAIN MENU</p>
+    <a class="nav active" href="#dashboard">▦ Dashboard</a>
+    <a class="nav" href="#control">⊞ Robot Control</a>
+    <a class="nav" href="#sensors">⌁ Sensors</a>
+    <a class="nav" href="#components">▣ Components</a>
+
+    <div class="sidebar-bottom">
+        <p class="side-label">SYSTEM</p>
+        <div class="connection">
+            <span id="dot" class="dot"></span>
+            <span id="connectionText">Disconnected</span>
+        </div>
+        <button id="connectBtn" class="connect-btn">Connect Robot</button>
+    </div>
+</div>
+
+<main>
+    <header>
+        <div>
+            <p class="eyebrow">ROBOTICS MANAGEMENT SYSTEM</p>
+            <h1>Control Center</h1>
+            <p class="muted">Monitor and control your robot in real time.</p>
+        </div>
+        <div class="top-status">● SYSTEM ONLINE UI</div>
+    </header>
+
+    <section id="dashboard">
+        <div class="stats">
+            <div class="stat-card">
+                <p>ROBOT STATUS</p>
+                <h2 id="robotStatus">Standby</h2>
+                <small>Current activity</small>
+            </div>
+            <div class="stat-card">
+                <p>CONNECTION</p>
+                <h2 id="connectionStatus">Offline</h2>
+                <small>ESP32 WebSocket</small>
+            </div>
+            <div class="stat-card">
+                <p>ACTIVE SENSORS</p>
+                <h2 id="sensorCount">0 / 5</h2>
+                <small>IR sensor channels</small>
+            </div>
+        </div>
+    </section>
+
+    <section id="control" class="panel">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">MOVEMENT MANAGEMENT</p>
+                <h2>Robot Control</h2>
+            </div>
+            <span class="tag">2 MOTOR DRIVE</span>
+        </div>
+
+        <div class="control-layout">
+            <div class="movement">
+                <p class="muted">DIRECTION CONTROL</p>
+                <div class="pad">
+                    <button class="move" data-command="forward">▲</button>
+                    <div class="middle">
+                        <button class="move" data-command="left">◀</button>
+                        <button class="move stop" data-command="stop">■</button>
+                        <button class="move" data-command="right">▶</button>
+                    </div>
+                    <button class="move" data-command="backward">▼</button>
+                </div>
+                <p class="hint">Hold a direction to move. Release to stop.</p>
+            </div>
+
+            <div class="speed">
+                <p class="muted">MOTOR SPEED</p>
+                <h2><span id="speedValue">150</span><small> / 255</small></h2>
+                <input type="range" id="speedSlider" min="0" max="255" value="150">
+                <div class="speed-labels">
+                    <span>Slow</span><span>Fast</span>
+                </div>
+                <button class="emergency" id="emergencyBtn">EMERGENCY STOP</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="sensors" class="panel">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">LIVE DATA</p>
+                <h2>IR Sensor Monitoring</h2>
+            </div>
+            <span class="tag">5 CHANNELS</span>
+        </div>
+        <div class="sensors">
+            <div class="sensor"><span>SENSOR 01</span><b id="ir0">--</b><small>Left outer</small></div>
+            <div class="sensor"><span>SENSOR 02</span><b id="ir1">--</b><small>Left</small></div>
+            <div class="sensor"><span>SENSOR 03</span><b id="ir2">--</b><small>Center</small></div>
+            <div class="sensor"><span>SENSOR 04</span><b id="ir3">--</b><small>Right</small></div>
+            <div class="sensor"><span>SENSOR 05</span><b id="ir4">--</b><small>Right outer</small></div>
+        </div>
+        <p class="hint">Sensor values will appear when ESP32 is connected.</p>
+    </section>
+
+    <section id="components" class="panel">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">HARDWARE INFORMATION</p>
+                <h2>Robot Components</h2>
+            </div>
+            <span class="tag">4 COMPONENT TYPES</span>
+        </div>
+        <div class="components">
+            <article class="component">
+                <div class="component-image">🧠</div>
+                <h3>ESP32</h3>
+                <p>Main microcontroller. Handles Wi-Fi communication, sensor readings and motor commands.</p>
+                <span>CONTROLLER</span>
+            </article>
+            <article class="component">
+                <div class="component-image">⚙️</div>
+                <h3>L298N Driver</h3>
+                <p>Controls the direction and speed of two DC motors.</p>
+                <span>MOTOR DRIVER</span>
+            </article>
+            <article class="component">
+                <div class="component-image">🔄</div>
+                <h3>DC Motors × 2</h3>
+                <p>Provide movement through the left and right wheels.</p>
+                <span>ACTUATOR</span>
+            </article>
+            <article class="component">
+                <div class="component-image">📡</div>
+                <h3>IR Sensors × 5</h3>
+                <p>Detect surface contrast or line position for robot navigation.</p>
+                <span>SENSOR ARRAY</span>
+            </article>
+        </div>
+    </section>
+
+    <footer>NEXUS ROBOTICS © 2026 · ROBOT CONTROL SYSTEM</footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
